@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Нарушениям.Нет - Новое заявление</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="box">
+        <div style="display: flex; justify-content: space-between;">
+            <h1>Новое заявление</h1>
+            <a href="dashboard.html">← Назад</a>
+        </div>
+        
+        <div id="message"></div>
+        
+        <form id="applicationForm">
+            <div>
+                <label>Номер автомобиля:</label>
+                <input type="text" id="carNumber" placeholder="А123БВ777" required>
+            </div>
+            <div>
+                <label>Описание нарушения:</label>
+                <textarea id="description" rows="4" placeholder="Опишите нарушение..." required></textarea>
+            </div>
+            <button type="button" onclick="window.createApplication()">Отправить заявление</button>
+        </form>
+    </div>
+
+    <script type="module">
+        import { checkAuth, createApplication } from './modules/application.js';
+        
+        window.createApplication = createApplication;
+        
+        checkAuth();
+    </script>
+</body>
+</html>

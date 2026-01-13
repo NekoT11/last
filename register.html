@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Нарушениям.Нет - Регистрация</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="box">
+        <h1>Регистрация</h1>
+        
+        <div id="message"></div>
+        
+        <form id="registerForm">
+            <div>
+                <label>ФИО:</label>
+                <input type="text" id="fullname" required>
+            </div>
+            <div>
+                <label>Телефон:</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div>
+                <label>Email:</label>
+                <input type="email" id="email" required>
+            </div>
+            <div>
+                <label>Логин:</label>
+                <input type="text" id="login" required>
+            </div>
+            <div>
+                <label>Пароль:</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="button" onclick="window.register()">Зарегистрироваться</button>
+        </form>
+        
+        <p><a href="index.html">Войти</a></p>
+    </div>
+
+    <script type="module">
+        import { checkAuth, register } from './modules/register.js';
+        
+        window.register = register;
+        
+        checkAuth();
+    </script>
+</body>
+</html>
